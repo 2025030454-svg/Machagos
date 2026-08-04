@@ -1,0 +1,167 @@
+<section class="section-pad customizer-section" id="especialidades">
+  <div class="container customizer-grid">
+    <div class="section-heading align-left reveal is-visible">
+      <p class="eyebrow">Hazlo a tu manera</p>
+      <h2>Personaliza tu bebida</h2>
+      <p>Arma tu Machago y agrégalo al mismo pedido del menú.</p>
+    </div>
+
+    <form class="customizer-panel reveal is-visible">
+      <div class="field-group">
+        <label for="drinkType">Tipo de bebida</label>
+        <select id="drinkType" name="drinkType" [ngModel]="custom().drinkType" (ngModelChange)="update('drinkType', $event)">
+          @for (type of drinkTypes; track type.id) {
+            <option [value]="type.id">{{ type.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="flavor">Sabor</label>
+        <select id="flavor" name="flavor" [ngModel]="custom().flavor" (ngModelChange)="update('flavor', $event)">
+          @for (flavor of availableFlavors(); track flavor.id) {
+            <option [value]="flavor.id">{{ flavor.name }}</option>
+          }
+        </select>
+      </div>
+
+      <fieldset class="choice-field">
+        <legend>Preparación</legend>
+        @for (preparation of preparations; track preparation) {
+          <label>
+            <input type="radio" name="preparation" [value]="preparation" [ngModel]="custom().preparation" (ngModelChange)="update('preparation', $event)">
+            {{ preparation }}
+          </label>
+        }
+      </fieldset>
+
+      <fieldset class="choice-field">
+        <legend>Perlas</legend>
+        @for (pearls of pearlOptions; track pearls) {
+          <label>
+            <input type="radio" name="pearls" [value]="pearls" [ngModel]="custom().pearls" (ngModelChange)="update('pearls', $event)">
+            {{ pearls }}
+          </label>
+        }
+      </fieldset>
+
+      @if (canChooseMilk()) {
+        <fieldset class="choice-field">
+          <legend>Tipo de leche</legend>
+          @for (milk of milkOptions; track milk) {
+            <label>
+              <input type="radio" name="milkType" [value]="milk" [ngModel]="custom().milkType" (ngModelChange)="update('milkType', $event)">
+              {{ milk }}
+            </label>
+          }
+        </fieldset>
+      }
+
+      <div class="field-pair customizer-wide">
+        <div class="field-group compact-field">
+          <label for="sugarLevel">Azúcar</label>
+          <select id="sugarLevel" name="sugarLevel" [ngModel]="custom().sugarLevel" (ngModelChange)="update('sugarLevel', $event)">
+            @for (level of sugarLevels; track level) {
+              <option [value]="level">{{ level }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field-group compact-field">
+          <label for="iceLevel">Hielo</label>
+          <select id="iceLevel" name="iceLevel" [ngModel]="custom().iceLevel" (ngModelChange)="update('iceLevel', $event)">
+            @for (level of iceLevels; track level) {
+              <option [value]="level">{{ level }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      @if (toppingOptions().length > 0) {
+        <fieldset class="choice-field customizer-wide">
+          <legend>Extras</legend>
+          @for (topping of toppingOptions(); track topping.id) {
+            <label class="quantity-line">
+              <span>{{ topping.name }} +{{ topping.price | currency: 'MXN':'symbol-narrow':'1.0-0' }}</span>
+              <input
+                type="number"
+                min="0"
+                step="1"
+                [name]="topping.id"
+                [ngModel]="toppingQuantity(topping.id)"
+                (ngModelChange)="setToppingQuantity(topping, $event)"
+              >
+            </label>
+          }
+        </fieldset>
+      }
+
+      @if (canAddEspresso()) {
+        <fieldset class="choice-field">
+          <legend>Shots de espresso</legend>
+          <div class="quantity-controls">
+            <button class="icon-button" type="button" aria-label="Quitar shot" (click)="addEspresso(-1)">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <strong>{{ custom().espressoShots }}</strong>
+            <button class="icon-button" type="button" aria-label="Agregar shot" (click)="addEspresso(1)">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+          <small>{{ espressoShotPrice | currency: 'MXN':'symbol-narrow':'1.0-0' }} por shot</small>
+        </fieldset>
+      }
+
+      <div class="field-group customizer-wide">
+        <label for="instructions">Instrucciones especiales</label>
+        <textarea
+          id="instructions"
+          name="instructions"
+          rows="3"
+          maxlength="180"
+          [ngModel]="custom().instructions"
+          (ngModelChange)="update('instructions', $event)"
+          placeholder="Ej. Sin crema"
+        ></textarea>
+      </div>
+    </form>
+
+    <aside class="summary-card reveal is-visible" aria-live="polite">
+      <span class="sticker-label">{{ editingItem() ? 'Editando' : 'Resumen' }}</span>
+      <h3>{{ selectedProduct().name }}</h3>
+      <ul>
+        @for (item of summaryItems(); track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+      <p>Base: {{ selectedProduct().price | currency: 'MXN':'symbol-narrow':'1.2-2' }}</p>
+      <p>Tamaño: 16 onzas</p>
+      <p>Extras: {{ extrasPrice() | currency: 'MXN':'symbol-narrow':'1.2-2' }}</p>
+      <p class="estimated-price">{{ unitPrice() | currency: 'MXN':'symbol-narrow':'1.2-2' }}</p>
+      <button class="btn btn-primary" type="button" (click)="addCustomDrink()">
+        {{ editingItem() ? 'Actualizar personalización' : 'Agregar al pedido' }}
+      </button>
+      @if (editingItem()) {
+        <button class="btn btn-ghost" type="button" (click)="cancelEdit()">Cancelar edición</button>
+      }
+    </aside>
+  </div>
+</section>
+
+@if (showAddAnother()) {
+  <div class="order-modal" role="dialog" aria-modal="true" aria-label="Ordenar otra bebida personalizada">
+    <div class="order-modal-panel compact-modal">
+      <div class="cart-header">
+        <h2>Bebida agregada</h2>
+        <button class="icon-button small-modal-close" type="button" aria-label="Cerrar" (click)="openCartAfterAdd()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p>¿Quieres personalizar otra bebida?</p>
+      <div class="button-row">
+        <button class="btn btn-primary" type="button" (click)="personalizeAnother()">Sí, ordenar otra</button>
+        <button class="btn btn-ghost" type="button" (click)="openCartAfterAdd()">Ver mi pedido</button>
+      </div>
+    </div>
+  </div>
+}

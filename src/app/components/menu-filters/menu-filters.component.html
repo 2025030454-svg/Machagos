@@ -1,0 +1,18 @@
+<div class="menu-tools reveal is-visible">
+  <label class="search-box">
+    <span>Buscar bebida</span>
+    <input type="search" placeholder="Taro, mango, café..." [value]="menuState.query()" (input)="updateSearch($event)">
+  </label>
+  <div class="filter-list" aria-label="Filtros del menú">
+    @for (category of categories; track category.id) {
+      <button
+        class="filter-pill"
+        type="button"
+        [class.is-active]="menuState.filter() === category.id"
+        (click)="setFilter(category.id)"
+      >
+        {{ category.name }}
+      </button>
+    }
+  </div>
+</div>

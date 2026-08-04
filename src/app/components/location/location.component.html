@@ -1,0 +1,19 @@
+<section class="section-pad location-section" id="ubicacion">
+  <div class="container location-grid">
+    <div class="location-card reveal is-visible">
+      <p class="eyebrow">Ubicacion y horario</p>
+      <h2>Nos encuentras en Concordia</h2>
+      <ul class="info-list">
+        <li><i class="fa-solid fa-map-pin"></i> {{ business.location }}</li>
+        <li><i class="fa-solid fa-clock"></i> {{ business.hours }}</li>
+        <li><i class="fa-solid fa-phone"></i> {{ business.phone }}</li>
+        <li><i class="fa-brands fa-instagram"></i> {{ business.instagram }}</li>
+      </ul>
+      <div class="button-row">
+        <a class="btn btn-secondary" [href]="business.mapsUrl" target="_blank" rel="noreferrer">Ver ubicacion</a>
+        <a class="btn btn-primary" [href]="'https://wa.me/' + business.phoneIntl" target="_blank" rel="noreferrer">Pedir por WhatsApp</a>
+        <a class="btn btn-ghost" [href]="'tel:+52' + business.phone">Llamar</a>
+      </div>
+    </div>
+  </div>
+</section>

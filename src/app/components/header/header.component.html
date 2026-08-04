@@ -1,0 +1,36 @@
+<header class="site-header" id="inicio">
+  <nav class="nav-shell container" aria-label="Navegacion principal">
+    <a class="brand-link" routerLink="/" aria-label="Ir al inicio de Machagos" (click)="closeMenu()">
+      <img src="machagos/machagos logo.png" alt="Logotipo Machagos">
+      <span>MACHAGOS</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Abrir menu"
+      [attr.aria-expanded]="isMenuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span>{{ isMenuOpen() ? 'Cerrar' : 'Menu' }}</span>
+    </button>
+
+    <div class="nav-panel" [class.is-open]="isMenuOpen()">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a>
+      <a routerLink="/menu" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Menu</a>
+      <a routerLink="/personaliza" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Personaliza</a>
+      <a routerLink="/nosotros" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Nosotros</a>
+      <a routerLink="/visitanos" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Ubicacion</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-button" type="button" aria-label="Abrir carrito" (click)="cart.open()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count">{{ cart.count() }}</span>
+      </button>
+      <button class="btn btn-primary" type="button" (click)="cart.open()">
+        Ordenar ahora
+      </button>
+    </div>
+  </nav>
+</header>

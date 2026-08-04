@@ -1,0 +1,26 @@
+<section class="section-pad instagram-section" aria-labelledby="instagram-title">
+  <div class="container">
+    <div class="section-heading reveal is-visible">
+      <p class="eyebrow">{{ business.instagram }}</p>
+      <h2 id="instagram-title">Galeria</h2>
+
+    </div>
+    <div class="instagram-grid">
+      @for (post of posts; track post.image) {
+        <article class="insta-post reveal is-visible">
+          <img [src]="post.image" [alt]="post.label" loading="lazy">
+          <div class="insta-overlay" aria-label="Machaguitos">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            <span>Machaguitos</span>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="center-actions">
+      <a class="btn btn-secondary" href="https://www.instagram.com/machagos.cnc/" target="_blank" rel="noreferrer">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        Siguenos en Instagram
+      </a>
+    </div>
+  </div>
+</section>

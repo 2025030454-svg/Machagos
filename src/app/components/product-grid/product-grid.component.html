@@ -1,0 +1,24 @@
+@if (sectionId) {
+  <section class="section-pad {{ sectionClass }}" [id]="sectionId">
+    <div class="container">
+      @if (showHeading) {
+        <div class="section-heading reveal is-visible">
+          <p class="eyebrow">{{ eyebrow }}</p>
+          <h2>{{ title }}</h2>
+          <p>{{ description }}</p>
+        </div>
+      }
+      <div class="product-grid">
+        @for (product of products; track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="product-grid menu-grid">
+    @for (product of products; track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+}

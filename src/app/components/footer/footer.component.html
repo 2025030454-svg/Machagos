@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand-link footer-brand" href="#inicio">
+        <img src="machagos/machagos logo.png" alt="Logotipo Machagos" loading="lazy">
+        <span>MACHAGOS</span>
+      </a>
+      <p>{{ business.tagline }}</p>
+    </div>
+    <nav aria-label="Navegacion de pie">
+      <a routerLink="/menu">Menu</a>
+      <a routerLink="/">Bebidas</a>
+      <a routerLink="/nosotros">Nosotros</a>
+      <a routerLink="/visitanos">Ubicacion</a>
+    </nav>
+    <div>
+      <p><strong>Pedidos: </strong> <a [href]="'tel:+52' + business.phone">{{ business.phone }}</a></p>
+      <p><strong>Horario: </strong> {{ business.hours }}</p>
+      <p><strong>Instagram: </strong> {{ business.instagram }}</p>
+    </div>
+  </div>
+  <p class="copyright">Machagos &copy; 2026.</p>
+</footer>

@@ -1,0 +1,33 @@
+<section class="hero-section section-pad">
+  <div class="bubble bubble-a" aria-hidden="true"></div>
+  <div class="bubble bubble-b" aria-hidden="true"></div>
+  <div class="bubble bubble-c" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy reveal is-visible">
+      <p class="eyebrow">Bebidas con tapioca hechas con mucho sabor</p>
+      <h1>Alegrando tu día, un Machago a la vez</h1>
+      <p>
+        Preparamos bebidas cremosas, frutales y frappeadas con tapioca,
+        perlas explosivas y toppings para pedirlas exactamente a tu gusto.
+      </p>
+      <div class="button-row">
+        <a class="btn btn-primary" routerLink="/menu">Ver menú</a>
+        <button class="btn btn-secondary" type="button" (click)="cart.open()">
+          Hacer pedido
+        </button>
+      </div>
+
+    </div>
+
+    <div class="hero-art reveal is-visible">
+      <div class="drink-card" aria-label="Ilustración de bebida Machagos">
+        <img src="img/bebida1-png.png" alt="Vaso ilustrado Machagos con tapioca">
+        <span class="floating-pearl pearl-1"></span>
+        <span class="floating-pearl pearl-2"></span>
+        <span class="floating-pearl pearl-3"></span>
+      </div>
+      <p class="script-note">Personaliza tu bebida</p>
+    </div>
+  </div>
+</section>

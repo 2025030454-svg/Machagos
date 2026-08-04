@@ -1,0 +1,16 @@
+<section class="section-pad menu-section route-page" id="menu">
+  <div class="container">
+    <div class="section-heading reveal is-visible">
+      <p class="eyebrow">Menu interactivo</p>
+      <h2>Elige tu categoria</h2>
+      <p>Pide tu bebida a tu gusto: en las rocas o frappeada.</p>
+    </div>
+
+    <app-menu-filters />
+    <app-product-grid [products]="menuState.filteredProducts()" [showHeading]="false" />
+
+    @if (menuState.filteredProducts().length === 0) {
+      <p class="empty-state">No encontramos bebidas con esa busqueda.</p>
+    }
+  </div>
+</section>

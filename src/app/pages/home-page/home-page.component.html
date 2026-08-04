@@ -1,0 +1,13 @@
+<app-hero />
+<app-features />
+
+<app-product-grid
+  sectionId="bebidas"
+  sectionClass="product-section"
+  eyebrow="Favoritos del menu"
+  title="Productos destacados"
+  description="Una muestra rapida de sabores para elegir sin recorrer todo el sitio."
+  [products]="menuState.featuredProducts()"
+/>
+
+<app-testimonials />

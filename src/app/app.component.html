@@ -1,0 +1,19 @@
+<app-header />
+
+<main>
+  <router-outlet />
+</main>
+
+<app-footer />
+<app-cart-drawer />
+<app-toast />
+
+<button
+  class="back-to-top"
+  type="button"
+  aria-label="Volver arriba"
+  [class.is-visible]="showBackTop()"
+  (click)="scrollTop()"
+>
+  <i class="fa-solid fa-arrow-up"></i>
+</button>

@@ -1,0 +1,119 @@
+<article class="product-card" [style.--accent]="product.color">
+  <div class="product-image">
+    <img [src]="product.image" [alt]="product.name" loading="lazy">
+    <span class="tag">{{ product.available ? product.tag : 'Agotado' }}</span>
+    <button
+      class="favorite-button"
+      type="button"
+      [class.is-active]="menuState.isFavorite(product.id)"
+      [attr.aria-label]="'Agregar ' + product.name + ' a favoritos'"
+      (click)="toggleFavorite()"
+    >
+      <i class="fa-heart" [class.fa-solid]="menuState.isFavorite(product.id)" [class.fa-regular]="!menuState.isFavorite(product.id)"></i>
+    </button>
+  </div>
+  <div class="product-body">
+    <span class="category">{{ categoryName() }}</span>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <div class="product-actions">
+      <strong>{{ product.price | currency: 'MXN':'symbol-narrow':'1.0-0' }}</strong>
+      <button class="btn btn-small" type="button" [disabled]="!product.available" (click)="addProduct()">
+        {{ product.available ? 'Agregar' : 'Agotado' }}
+      </button>
+    </div>
+  </div>
+</article>
+
+@if (showMilkModal()) {
+  <div class="order-modal" role="dialog" aria-modal="true" aria-label="Configurar bebida">
+    <div class="order-modal-panel compact-modal milk-modal-panel">
+      <div>
+        <div class="modal-kicker-row">
+          <span class="eyebrow">{{ categoryName() }}</span>
+          <button class="icon-button small-modal-close" type="button" aria-label="Cerrar configuración" (click)="closeMilkModal()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <h2>Agregar {{ product.name }}</h2>
+      </div>
+
+      @if (needsMilk()) {
+        <fieldset class="choice-field modal-choice-field">
+          <legend>Tipo de leche</legend>
+          <label>
+            <input type="radio" name="milk-{{ product.id }}" value="Leche deslactosada" [checked]="selectedMilk() === 'Leche deslactosada'" (change)="selectedMilk.set('Leche deslactosada')">
+            Leche deslactosada
+          </label>
+          <label>
+            <input type="radio" name="milk-{{ product.id }}" value="Leche light" [checked]="selectedMilk() === 'Leche light'" (change)="selectedMilk.set('Leche light')">
+            Leche light
+          </label>
+          <label>
+            <input type="radio" name="milk-{{ product.id }}" value="Sin leche" [checked]="selectedMilk() === 'Sin leche'" (change)="selectedMilk.set('Sin leche')">
+            Sin leche
+          </label>
+        </fieldset>
+      }
+
+      @if (hasCoffee()) {
+        <fieldset class="choice-field modal-choice-field">
+          <legend>Shot de espresso extra</legend>
+          <div class="quantity-controls">
+            <button class="icon-button" type="button" aria-label="Quitar shot" (click)="addEspresso(-1)">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <strong>{{ espressoShots() }}</strong>
+            <button class="icon-button" type="button" aria-label="Agregar shot" (click)="addEspresso(1)">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+          <small>{{ espressoShotPrice | currency: 'MXN':'symbol-narrow':'1.0-0' }} por shot</small>
+        </fieldset>
+      }
+
+      @if (hasPearls()) {
+        <fieldset class="choice-field modal-choice-field">
+          <legend>Extras</legend>
+          @if (hasTapioca()) {
+            <label class="quantity-line">
+              <span>{{ toppingName('tapioca-extra') }} +{{ toppingPrice('tapioca-extra') | currency: 'MXN':'symbol-narrow':'1.0-0' }}</span>
+              <span class="quantity-controls">
+                <button class="icon-button" type="button" aria-label="Quitar tapioca extra" (click)="addTopping('tapioca', -1)">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <strong>{{ tapiocaExtra() }}</strong>
+                <button class="icon-button" type="button" aria-label="Agregar tapioca extra" (click)="addTopping('tapioca', 1)">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </span>
+            </label>
+          }
+          @if (hasExplosivePearls()) {
+            <label class="quantity-line">
+              <span>{{ toppingName('perlas-explosivas-extra') }} +{{ toppingPrice('perlas-explosivas-extra') | currency: 'MXN':'symbol-narrow':'1.0-0' }}</span>
+              <span class="quantity-controls">
+                <button class="icon-button" type="button" aria-label="Quitar perlas extra" (click)="addTopping('perlas', -1)">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <strong>{{ perlasExtra() }}</strong>
+                <button class="icon-button" type="button" aria-label="Agregar perlas extra" (click)="addTopping('perlas', 1)">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </span>
+            </label>
+          }
+        </fieldset>
+      }
+
+      <div class="modal-total-line">
+        <span>Extras</span>
+        <strong>{{ extrasTotal() | currency: 'MXN':'symbol-narrow':'1.2-2' }}</strong>
+      </div>
+
+      <div class="button-row milk-choice-actions">
+        <button class="btn btn-primary" type="button" (click)="confirmOptions()">Agregar al pedido</button>
+      </div>
+    </div>
+  </div>
+}

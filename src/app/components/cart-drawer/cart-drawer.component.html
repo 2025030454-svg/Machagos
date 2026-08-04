@@ -1,0 +1,142 @@
+<aside class="cart-drawer" aria-label="Carrito de pedido" [class.is-open]="cart.isOpen()" [attr.aria-hidden]="!cart.isOpen()">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>Tu pedido</h2>
+      <button class="icon-button" type="button" aria-label="Cerrar carrito" (click)="cart.close()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="cart-items">
+      @if (cart.items().length === 0) {
+        <p class="empty-cart">El carrito está vacío.</p>
+      } @else {
+        @for (item of cart.items(); track item.cartItemId) {
+          <div class="cart-item">
+            <img [src]="item.image" [alt]="item.name">
+            <div>
+              <strong>{{ item.name }}</strong>
+              <span>{{ item.unitPrice | currency: 'MXN':'symbol-narrow':'1.2-2' }} c/u</span>
+              @if (item.extrasPrice > 0) {
+                <small>Extras: {{ item.extrasPrice | currency: 'MXN':'symbol-narrow':'1.2-2' }} c/u</small>
+              }
+              @if (item.milkType) {
+                <small>{{ item.milkType }}</small>
+              }
+              @if (item.espressoShots && item.espressoShots > 0) {
+                <small>{{ item.espressoShots }} x Shot de espresso extra</small>
+              }
+              @if (item.toppings && item.toppings.length > 0) {
+                @for (topping of item.toppings; track topping.id) {
+                  <small>{{ topping.quantity }} x {{ topping.name }}</small>
+                }
+              }
+              @if (item.customization) {
+                <small>16 onzas - {{ item.customization.preparation }} - {{ item.customization.pearls }} - {{ item.customization.milkType }}</small>
+              }
+              <small>Subtotal: {{ item.subtotal | currency: 'MXN':'symbol-narrow':'1.2-2' }}</small>
+              <div class="cart-item-actions compact-quantity">
+                <button class="icon-button" type="button" [attr.aria-label]="'Disminuir ' + item.name" (click)="cart.decrease(item.cartItemId)">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <input
+                  class="quantity-input"
+                  type="number"
+                  min="1"
+                  step="1"
+                  [ngModel]="item.quantity"
+                  (ngModelChange)="cart.setQuantity(item.cartItemId, $event)"
+                  [attr.aria-label]="'Cantidad de ' + item.name"
+                >
+                <button class="icon-button" type="button" [attr.aria-label]="'Aumentar ' + item.name" (click)="cart.increase(item.cartItemId)">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+              @if (item.type === 'PERSONALIZADO') {
+                <div class="button-row cart-row-actions">
+                  <button class="btn btn-small" type="button" (click)="editCustomization(item)">Editar</button>
+                  <button class="btn btn-small" type="button" (click)="cart.duplicate(item.cartItemId)">Duplicar</button>
+                </div>
+              }
+            </div>
+            <button class="icon-button" type="button" [attr.aria-label]="'Eliminar ' + item.name" (click)="cart.remove(item.cartItemId)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        }
+
+        @if (validationErrors().length > 0) {
+          <div class="validation-box">
+            @for (error of validationErrors(); track error) {
+              <span>{{ error }}</span>
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <div class="cart-footer">
+      <p>Total de bebidas <strong>{{ cart.count() }}</strong></p>
+      <p>Subtotal productos <strong>{{ cart.productsSubtotal() | currency: 'MXN':'symbol-narrow':'1.2-2' }}</strong></p>
+      <p>Extras <strong>{{ cart.extrasTotal() | currency: 'MXN':'symbol-narrow':'1.2-2' }}</strong></p>
+      <p>Total <strong>{{ cart.total() | currency: 'MXN':'symbol-narrow':'1.2-2' }}</strong></p>
+      <button class="btn btn-primary" type="button" (click)="openPreview()">Revisar pedido</button>
+      <button class="btn btn-ghost" type="button" (click)="requestClear('vaciar')">Vaciar</button>
+      <button class="btn btn-ghost" type="button" (click)="requestClear('cancelar')">Cancelar pedido</button>
+      <small>WhatsApp abre el mensaje listo para enviarse.</small>
+    </div>
+  </div>
+</aside>
+
+@if (showPreview()) {
+  <div class="order-modal" role="dialog" aria-modal="true" aria-label="Vista previa del pedido">
+    <div class="order-modal-panel">
+      <div class="cart-header">
+        <h2>Vista previa</h2>
+        <button class="icon-button" type="button" aria-label="Cerrar vista previa" (click)="showPreview.set(false)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <pre class="order-preview">{{ messagePreview() }}</pre>
+      <div class="button-row">
+        <button class="btn btn-ghost" type="button" (click)="showPreview.set(false)">Volver a editar</button>
+        <button class="btn btn-primary" type="button" (click)="openWhatsapp()">Abrir WhatsApp</button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (clearPrompt()) {
+  <div class="order-modal" role="dialog" aria-modal="true" aria-label="Confirmar cambio del pedido">
+    <div class="order-modal-panel compact-modal">
+      <div class="cart-header">
+        <h2>{{ clearPrompt() === 'cancelar' ? 'Cancelar pedido' : 'Vaciar pedido' }}</h2>
+        <button class="icon-button small-modal-close" type="button" aria-label="Cerrar confirmacion" (click)="clearPrompt.set(null)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p>
+        {{ clearPrompt() === 'cancelar'
+          ? 'Se quitaran todos los productos del pedido actual.'
+          : 'Se quitaran todos los productos del carrito.' }}
+      </p>
+      <div class="button-row">
+        <button class="btn btn-primary" type="button" (click)="confirmClear()">Confirmar</button>
+        <button class="btn btn-ghost" type="button" (click)="clearPrompt.set(null)">Volver</button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (showAfterWhatsapp()) {
+  <div class="order-modal" role="dialog" aria-modal="true" aria-label="Confirmación de WhatsApp">
+    <div class="order-modal-panel compact-modal">
+      <h2>WhatsApp listo</h2>
+      <p>Tu pedido está listo en WhatsApp. Recuerda presionar Enviar para compartirlo con Machagos.</p>
+      <div class="button-row">
+        <button class="btn btn-primary" type="button" (click)="markAsSent()">Ya envié mi pedido</button>
+        <button class="btn btn-ghost" type="button" (click)="reviewAgain()">Volver a revisar</button>
+      </div>
+    </div>
+  </div>
+}
