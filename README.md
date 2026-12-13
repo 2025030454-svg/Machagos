@@ -57,32 +57,6 @@ La aplicación queda disponible en `http://127.0.0.1:4200/`.
 npm run build
 ```
 
-La salida de producción queda en `dist/machagos-angular/browser`.
-
-## Publicar en Netlify
-
-Este proyecto no tiene panel de administración. Los cambios globales se hacen editando el código y volviendo a desplegar.
-
-Flujo recomendado:
-
-1. Modificar el archivo de datos.
-2. Guardar.
-3. Ejecutar el proyecto para probar.
-4. Compilar.
-5. Hacer commit.
-6. Hacer push.
-7. Netlify genera un nuevo despliegue.
-
-Comandos:
-
-```bash
-git add .
-git commit -m "Actualizar menú de Machagos"
-git push
-```
-
-Netlify usa `netlify.toml`:
-
 - Build command: `npm run build`
 - Publish directory: `dist/machagos-angular/browser`
 - Rutas SPA redirigidas a `index.html`
